@@ -1,58 +1,113 @@
-.page-title {
-  font-size: 2rem;
-  font-weight: bold;
-  text-align: center;
-  transition: all 1s ease-in-out;
-  display: inline-block;
-  color: rgb(123, 118, 118);
-}
-
-.img-make {
-  padding-bottom: 20px;
-}
-
-.page-title:hover {
-  color: #8f8780;
-  transform: rotateY(360deg);
-}
-
-.galeria {
+@charset "UTF-8";
+/* agrego variables para optimizar el código scss */
+/* agregar mixin para poder darle un tansition a varias partes de la pag */
+body {
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
   background-color: #000;
   color: #fff;
-  padding: 3rem 1rem;
+  margin: 0;
+  padding: 0;
 }
-.galeria .carousel {
-  background-color: #000;
-  border-radius: 10px;
-  padding: 1rem;
+
+header .navbar {
+  background-color: #212529;
+  transition: background-color 1s ease-in-out;
 }
-.galeria .carousel .carousel-inner {
+header .navbar .navbar-brand {
+  font-weight: 600;
+  transition: color 0.3s ease-in-out;
+}
+header .navbar .navbar-brand:hover {
+  color: #8f8780;
+}
+header .navbar .nav-link {
+  color: #fff;
+  transition: color 0.3s ease-in-out;
+}
+header .navbar .nav-link:hover {
+  color: #8f8780;
+}
+header .text-center {
+  background-color: rgb(55.7432432432, 62.5, 69.2567567568);
+  padding: 2rem 1rem;
+}
+header .text-center h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+header .text-center h2 {
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+/* CARRUSEL */
+.carousel {
+  background-color: #586066;
+  overflow: hidden;
+  padding: 20px;
+}
+.carousel .carousel-inner {
   min-height: 300px;
 }
-.galeria .carousel .carousel-inner .carousel-item {
-  display: flex;
+.carousel .carousel-inner .carousel-item {
   justify-content: center;
   align-items: center;
+  transition: transform 1s ease-in-out;
+  position: relative;
 }
-.galeria .carousel .carousel-inner .carousel-item img {
+.carousel .carousel-inner .carousel-item img { /* anidado hasta la img */
   max-height: 500px;
   max-width: 100%;
   object-fit: contain;
-  border-radius: 10px;
 }
-.galeria .carousel .carousel-control-prev-icon,
-.galeria .carousel .carousel-control-next-icon {
+.carousel .carousel-inner img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.carousel .carousel-control-prev-icon,
+.carousel .carousel-control-next-icon {
   background-color: rgba(255, 255, 255, 0.6);
   border-radius: 50%;
   padding: 15px;
 }
-@media (max-width: 768px) {
-  .galeria .carousel-inner {
-    min-height: 250px;
-  }
-  .galeria .carousel-item img {
-    max-height: 250px;
-  }
+
+.page-title { /* animación del titulo */
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  display: inline-block;
+  color: rgb(255, 255, 255);
+  transition: all 1s ease-in-out;
+}
+.page-title:hover {
+  color: #8f8780;
+  transform: rotateY(360deg); /* gira 360° eje Y */
+}
+
+footer {
+  background-color: #212529;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+footer ul {
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+footer ul li {
+  display: inline-block;
+  margin: 1rem;
+  font-size: 1.2rem;
+  transition: color 0.3s ease-in-out;
+}
+footer ul li:hover {
+  color: #8f8780; /* igual que el menu y la marca */
+}
+footer p {
+  font-size: 0.8rem;
+  margin: 0;
 }
 
 /*# sourceMappingURL=style.css.map */

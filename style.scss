@@ -1,50 +1,96 @@
-.page-title {
-  font-size: 2rem;
-  font-weight: bold;
-  text-align: center;
-  transition: all 1s ease-in-out;
-  display: inline-block;
-  color: rgb(123, 118, 118);
+/* agrego variables para optimizar el código scss */
+$color-fondo: #000;
+$color-texto: #fff;
+$color-hover: #8f8780;
+$color-navbar: #212529;
+$radio-borde: 10px;
+$tiempo-transicion: 1s;
+$padding-seccion: 3rem 1rem;
+
+/* agregar mixin para poder darle un tansition a varias partes de la pag */
+@mixin transition($prop: all, $duracion: 0.5s, $tipo: ease-in-out) {
+  transition: $prop $duracion $tipo;
 }
 
-.img-make{
-  padding-bottom: 20px;
+body {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  background-color: $color-fondo;
+  color: $color-texto;
+  margin: 0;
+  padding: 0;
 }
 
-.page-title:hover {
-  color: #8f8780;
-  transform: rotateY(360deg);
+header {
+  .navbar {
+    background-color: $color-navbar;
+    @include transition(background-color, 1s);
+
+    .navbar-brand {
+      font-weight: 600;
+      @include transition(color, 0.3s);
+
+      &:hover {
+        color: $color-hover;
+      }
+    }
+
+    .nav-link {
+      color: $color-texto;
+      @include transition(color, 0.3s);
+
+      &:hover {
+        color: $color-hover;
+      }
+    }
+  }
+
+  .text-center {
+    background-color: lighten($color-navbar, 10%);
+    padding: 2rem 1rem;
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 400;
+    }
+  }
 }
 
-
-.galeria {
-  background-color: #000;
-  color: #fff;
-  padding: 3rem 1rem;
-
-  .carousel {
-    background-color: #000;
-    border-radius: 10px;
-    padding: 1rem;
+ /* CARRUSEL */
+.carousel {
+    background-color: #586066;
+    overflow: hidden;
+    padding: 20px;
 
     .carousel-inner {
       min-height: 300px;
 
       .carousel-item {
-        display: flex;
         justify-content: center;
         align-items: center;
+        transition: transform 1s ease-in-out;
+        position: relative;
 
-        img {
+        img { /* anidado hasta la img */
           max-height: 500px;
           max-width: 100%;
           object-fit: contain;
-          border-radius: 10px;
         }
       }
     }
 
-    .carousel-control-prev-icon,
+.carousel-inner img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.carousel-control-prev-icon,
     .carousel-control-next-icon {
       background-color: rgba(255, 255, 255, 0.6);
       border-radius: 50%;
@@ -53,14 +99,46 @@
   }
 
 
-  @media (max-width: 768px) {
-    .carousel-inner {
-      min-height: 250px;
-    }
+.page-title { /* animación del titulo */
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  display: inline-block;
+  color: rgb(255, 255, 255);
+  @include transition(all, $tiempo-transicion);
 
-    .carousel-item img {
-      max-height: 250px;
+  &:hover {
+    color: $color-hover;
+    transform: rotateY(360deg); /* gira 360° eje Y */
+  }
+}
+
+
+footer {
+  background-color: $color-navbar;
+  color: $color-texto;
+  padding: 20px;
+  text-align: center;
+
+  ul {
+    padding: 0;
+    margin-bottom: 0.5rem;
+
+    li {
+      display: inline-block;
+      margin: 1rem;
+      font-size: 1.2rem;
+      @include transition(color, 0.3s);
+
+      &:hover {
+        color: $color-hover; /* igual que el menu y la marca */
+      }
     }
+  }
+
+  p {
+    font-size: 0.8rem;
+    margin: 0;
   }
 }
 

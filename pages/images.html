@@ -6,7 +6,7 @@
     <title>EmDeSu Imágenes</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="../style.css">
-    <link rel="icon" href="icono-em-Picsart-ImageResizer.png">
+    <link rel="icon" href="../icono-em-Picsart-ImageResizer.png">
 
 </head>
     <body>
@@ -36,65 +36,75 @@
         </div>
     </nav>
 
-        <h1>Galería</h1>
+        <div class="py-5 text-center text-white bg-secondary">
+            <div class="container">
+            <h1 class="display-4">Galería</h1>
+            <h2 class="catalogo-eleccion">Podes elegir la que quieras dentro de nuestro catálogo</h2>
+            </div>
+        </div>
+
 
     </header>
 
-        <h2 class="catalogo-eleccion">Podes elegir la que quieras dentro de nuestro catálogo</h2>
+    <main>
+
+        <!-- me costó bastante encontrar que estaba mal con el anterior carrousel, era el display flex en el scss, no dejaba que bootstrap ejecutara bien el carrusel-->
 
         <section class="galeria">
-            <div id="carouselExample" class="carousel slide">
-    <div class="carousel-inner">
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000" data-bs-pause="hover"> <!-- mov. automatico del carrusel|tiempo entre cambio|pausa con mouse -->
+        <div class="carousel-inner">
         <div class="carousel-item active">
-        <img src="../images/fabricmoldes.png" class="d-block mx-auto" alt="velas en moldes para eventos o deco">
+        <img src="../images/fabricmoldes.png" class="d-block w-100" alt="velas en moldes para eventos o deco">
         </div>
         <div class="carousel-item">
-        <img src="../images/frutos-rojos.webp" class="d-block mx-auto" alt="aroma a frutos rojos con toques de madera">
+        <img src="../images/frutos-rojos.webp" class="d-block w-100" alt="aroma a frutos rojos con toques de madera">
         </div>
         <div class="carousel-item">
-        <img src="../images/lavanda.jpg" class="d-block mx-auto" alt="la clasica de lavanda">
+        <img src="../images/lavanda.jpg" class="d-block w-100" alt="la clasica de lavanda">
         </div>
         <div class="carousel-item">
-        <img src="../images/medidas.webp" class="d-block mx-auto" alt="velas con las medidas que vos quieras">
+        <img src="../images/medidas.webp" class="d-block w-100" alt="velas con las medidas que vos quieras">
         </div>
         <div class="carousel-item">
-        <img src="../images/limon.webp" class="d-block mx-auto" alt="fresco y refrescante limon">
+        <img src="../images/limon.webp" class="d-block w-100" alt="fresco y refrescante limon">
         </div>
         <div class="carousel-item">
-        <img src="../images/pareja.webp" class="d-block mx-auto" alt="moldes para dias especiales">
+        <img src="../images/pareja.webp" class="d-block w-100" alt="moldes para dias especiales">
         </div>
         <div class="carousel-item">
-        <img src="../images/vela-naranja-canela.jpg" class="d-block mx-auto" alt="aroma dulce, fresco y delicado">
+        <img src="../images/vela-naranja-canela.jpg" class="d-block w-100" alt="aroma dulce, fresco y delicado">
         </div>
         <div class="carousel-item">
-        <img src="../images/deco2.jpg" class="d-block mx-auto" alt="combos para decorar tu hogar">
+        <img src="../images/deco2.jpg" class="d-block w-100" alt="combos para decorar y aromatizar tu hogar">
         </div>
         <div class="carousel-item">
-        <img src="../images/navidad2.jpg" class="d-block mx-auto" alt="para navidad">
+        <img src="../images/navidad2.jpg" class="d-block w-100" alt="decoración navideña a la luz de las velas y adornos tradicionales">
         </div>
         <div class="carousel-item">
-        <img src="../images/navidad3.jpg" class="d-block mx-auto" alt="para navidad">
+        <img src="../images/navidad3.jpg" class="d-block w-100" alt="detalles de navidad con velas, envases plateados y arbol">
         </div>
         <div class="carousel-item">
-        <img src="../images/navidad4.jpg" class="d-block mx-auto" alt="para navidad">
+        <img src="../images/navidad4.jpg" class="d-block w-100" alt="festeja navidad con centros de mesa originales">
         </div>
         <div class="carousel-item">
-        <img src="../images/navidad5.jpg" class="d-block mx-auto" alt="para navidad">
+        <img src="../images/navidad5.jpg" class="d-block w-100" alt="Paisaje nevado con luces navideñas y decoración festiva">
         </div>
         <div class="carousel-item">
-        <img src="../images/navidad6.jpg" class="d-block mx-auto" alt="para navidad">
+        <img src="../images/navidad6.jpg" class="d-block w-100" alt="para navidad, estilo nueva york, nevadas con esferas plateadas y muerdago">
         </div>
-    </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-    </button>
-    </div>
-        </section>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+        </div>
+            </section>
+
+    </main>
 
 
     <footer class="bg-dark text-center text-white py-4">
@@ -108,8 +118,9 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
 
 </body>
 </html>
